@@ -128,6 +128,8 @@ def get_cars(request):
     cars = [
         {
             'id': car.id,
+            'CarMake': car.car_make.name,
+            'CarModel': car.name,
             'name': car.name,
             'model': car.name,
             'car_make': car.car_make.name,

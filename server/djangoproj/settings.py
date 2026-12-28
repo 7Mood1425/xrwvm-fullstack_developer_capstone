@@ -171,3 +171,7 @@ ALLOWED_HOSTS += [
     os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',')
     if h.strip()
 ]
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://ahmedgptemai-8000.theianext-1-labs-prod-misc-tools-us-east-0.proxy.cognitiveclass.ai'
+]
