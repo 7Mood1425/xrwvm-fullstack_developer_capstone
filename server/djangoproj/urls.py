@@ -24,3 +24,24 @@ urlpatterns = [
     path('djangoapp/', include('djangoapp.urls')),
     path('', TemplateView.as_view(template_name="Home.html")),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
+# CAPSTONE_CONTACT_ROUTE
+from django.urls import path
+from django.views.generic import TemplateView
+
+urlpatterns.insert(0, path(
+    'contact/',
+    TemplateView.as_view(template_name='Contact.html'),
+    name='contact'
+))
+
+# CAPSTONE_REACT_ROUTES
+from django.urls import re_path
+
+urlpatterns += [
+    re_path(r'^about/?$', TemplateView.as_view(template_name='About.html')),
+    re_path(
+        r'^(login|register|dealers|dealer|postreview)(/.*)?$',
+        TemplateView.as_view(template_name='index.html')
+    ),
+]

@@ -136,3 +136,38 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 STATICFILES_DIRS = []
 
+
+# CAPSTONE_CONFIGURATION
+from pathlib import Path
+
+BASE_PATH = Path(BASE_DIR)
+
+TEMPLATES[0]['DIRS'] += [
+    BASE_PATH / 'frontend' / 'build',
+    BASE_PATH / 'frontend' / 'static',
+]
+
+STATICFILES_DIRS = [
+    p for p in [
+        BASE_PATH / 'frontend' / 'static',
+        BASE_PATH / 'frontend' / 'build' / 'static',
+    ] if p.exists()
+]
+
+if 'whitenoise.middleware.WhiteNoiseMiddleware' not in MIDDLEWARE:
+    MIDDLEWARE.insert(
+        1, 'whitenoise.middleware.WhiteNoiseMiddleware'
+    )
+
+ALLOWED_HOSTS = list(set(ALLOWED_HOSTS + [
+    'localhost',
+    '127.0.0.1',
+    '.skills.network',
+    '.skillsnetwork.site'
+]))
+
+ALLOWED_HOSTS += [
+    h.strip() for h in
+    os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',')
+    if h.strip()
+]

@@ -1,0 +1,39 @@
+name: Capstone CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Python dependencies
+        run: pip install -r server/requirements.txt
+
+      - name: Build React frontend
+        working-directory: server/frontend
+        run: |
+          npm ci
+          CI=false npm run build
+
+      - name: Django checks
+        working-directory: server
+        run: |
+          python manage.py check
+          python manage.py migrate --noinput
+          python manage.py test
+
+      - name: Build Docker image
+        run: docker build -t cars-dealership ./server
