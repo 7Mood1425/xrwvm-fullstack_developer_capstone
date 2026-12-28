@@ -1,9 +1,6 @@
-# coding-project-template
-## Final Capstone Project
+# Best Cars Dealership
 
-Repository: xrwvm-fullstack_developer_capstone
-
+Repository Name: xrwvm-fullstack_developer_capstone
 Project Name: Best Cars Dealership
 
-A full-stack car dealership application using Django, React,
-Node.js, MongoDB, REST APIs, Docker and GitHub Actions.
+A full-stack web application for browsing car dealerships, filtering dealers by state, and reading and posting customer reviews.
